@@ -23,7 +23,7 @@ header .btn{font-size:16px;padding:4px 18px;box-shadow:0 3px 0 var(--kape)}
 .bubble{display:inline-block;background:#fff;border:3px solid var(--kape);border-radius:22px 22px 22px 6px;box-shadow:0 4px 0 var(--kape);padding:6px 16px;font:800 22px 'Baloo 2';margin-bottom:14px}
 .hero h1{font-size:clamp(46px,8vw,84px)}.hero p{font-size:20px;margin:14px 0 22px;max-width:30em}
 form{display:flex;gap:10px;flex-wrap:wrap}input[type=email]{flex:1;min-width:200px;height:52px;border:3px solid var(--kape);border-radius:16px;padding:0 14px;font:700 17px Nunito}
-.ok{display:none;font:800 22px 'Baloo 2'}.fine{font-size:14px;color:var(--kape);margin-top:10px;font-weight:700}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}.err{display:none;font-weight:800;margin-top:8px}.ok{display:none;font:800 22px 'Baloo 2'}.fine{font-size:14px;color:var(--kape);margin-top:10px;font-weight:700}
 .bo{width:100%;max-width:340px;margin:auto;display:block}
 section{padding:64px 0}h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}.lead{color:var(--ksoft);font-size:19px;margin:0 0 32px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -34,7 +34,7 @@ section{padding:64px 0}h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}.lead
 .alt{background:#fff;border-block:3px solid var(--kape)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
 .two img{width:100%;max-width:260px;display:block;margin:auto;border:3px solid var(--kape);border-radius:28px;box-shadow:0 5px 0 var(--kape)}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feat h3{font-size:22px;color:var(--ember);margin-bottom:6px}.feat p{margin:0;color:var(--ksoft)}
+.pair{display:flex;gap:14px;justify-content:center}.pair img{width:48%;max-width:230px}.photo .pair{order:0}.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feat h3{font-size:22px;color:var(--ember);margin-bottom:6px}.feat p{margin:0;color:var(--ksoft)}
 .cta{background:var(--mango);border-top:3px solid var(--kape);text-align:center;padding:64px 0}.cta form{justify-content:center;max-width:520px;margin:20px auto 0}
 footer{padding:28px 0;font-size:15px;color:var(--ksoft)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 [data-f]{display:none}body.fil [data-f]{display:revert}body.fil [data-e]{display:none}
@@ -49,26 +49,31 @@ footer{padding:28px 0;font-size:15px;color:var(--ksoft)}footer .wrap{display:fle
 <div class="bubble"><span data-e>Have you eaten?</span><span data-f>Kumain ka na?</span></div>
 <h1>Book every bite.</h1>
 <p><span data-e>The calorie counter that knows your adobo. Snap it, type it or say it, and Bo books the calories for you.</span><span data-f>Ang calorie counter na alam ang adobo mo. I-snap, i-type o sabihin, at si Bo na ang mag-bo-book ng calories.</span></p>
-<form class="wl"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn dark" type="submit"><span data-e>Join the weight list</span><span data-f>Sumali na</span></button></form>
-<div class="ok"><span data-e>Almost there! Send the email that just opened to join the weight list.</span><span data-f>Halos tapos na! I-send ang email na nag-open para makasali.</span></div>
+<form class="wl"><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn dark" type="submit"><span data-e>Join the weight list</span><span data-f>Sumali na</span></button></form>
+<div class="err"><span data-e>Something went wrong. Please try again, or email kalayaanlabs@proton.me.</span><span data-f>May nangyaring mali. Subukan ulit, o mag-email sa kalayaanlabs@proton.me.</span></div><div class="ok"><span data-e>You're on the weight list! Bo says salamat.</span><span data-f>Na-book ka na sa weight list!</span></div>
 <div class="fine"><span data-e>Free for your first 30 days. Coming soon to iPhone.</span><span data-f>Libre ang unang 30 araw. Malapit na sa iPhone.</span></div>
 </div><img class="bo" src="img/bo-wink.svg" alt="Bo, the CalBo mascot, winking"></div></div>
 
 <section><div class="wrap"><h2><span data-e>Three taps. Booked.</span><span data-f>Tatlong hakbang. Na-book na!</span></h2>
 <p class="lead"><span data-e>No food database digging. Just say what you ate.</span><span data-f>Walang hanap nang hanap. Sabihin mo lang kung ano'ng kinain mo.</span></p>
 <div class="steps">
-<div class="step"><img src="img/estimate.png" alt="Typing Chicken Joy with Rice"><div class="n">1</div><h3><span data-e>Say it</span><span data-f>Sabihin</span></h3><p><span data-e>Type, speak or snap a photo.</span><span data-f>I-type, i-voice o i-snap.</span></p></div>
-<div class="step"><img src="img/review.png" alt="Estimated foods and macros"><div class="n">2</div><h3><span data-e>Check it</span><span data-f>I-check</span></h3><p><span data-e>AI gives kcal and macros. Fix anything.</span><span data-f>AI ang bahala sa kcal at macros. Pwede mong baguhin.</span></p></div>
+<div class="step"><img src="img/estimate.png" alt="Chicken Joy with Rice estimated at 595 kcal"><div class="n">1</div><h3><span data-e>Say it</span><span data-f>Sabihin</span></h3><p><span data-e>Type, speak or snap a photo.</span><span data-f>I-type, i-voice o i-snap.</span></p></div>
+<div class="step"><img src="img/review.png" alt="Chicken Joy, rice and gravy with portion controls"><div class="n">2</div><h3><span data-e>Check it</span><span data-f>I-check</span></h3><p><span data-e>AI gives kcal and macros. Fix anything.</span><span data-f>AI ang bahala sa kcal at macros. Pwede mong baguhin.</span></p></div>
 <div class="step"><img src="img/booked.png" alt="Booked celebration"><div class="n">3</div><h3><span data-e>Book it!</span><span data-f>I-book!</span></h3><p><span data-e>Bo celebrates every bite.</span><span data-f>Nagse-celebrate si Bo sa bawat kain.</span></p></div>
 </div></div></section>
 
-<section class="alt"><div class="wrap two"><div>
+<section class="alt"><div class="wrap two photo"><div class="pair"><img src="img/photo-plate.jpg" alt="Photo of pinapaitan with estimated calories"><img src="img/photo-fix.jpg" alt="Pinapaitan estimate with portion controls"></div><div>
+<h2><span data-e>Snap it. Bo reads the plate.</span><span data-f>I-snap. Si Bo na ang bahala.</span></h2>
+<p class="lead"><span data-e>Take a photo of your meal and CalBo guesses the dish, the calories and the macros. Pinapaitan? Bo knows.</span><span data-f>Kunan ng litrato ang kinain mo at huhulaan ni Bo ang ulam, calories at macros. Pinapaitan? Alam ni Bo.</span></p>
+<p><span data-e>Not quite right? Change the portion or tell Bo what to fix. Your photo is never saved.</span><span data-f>Hindi tama? Baguhin ang serving o sabihin kay Bo kung ano ang aayusin. Hindi sine-save ang photo mo.</span></p></div></div></section>
+
+<section><div class="wrap two"><div>
 <h2><span data-e>Made for Filipino food</span><span data-f>Para sa pagkaing Pinoy</span></h2>
 <p class="lead"><span data-e>Pandesal to sinigang. Taglish or English, your choice.</span><span data-f>Mula pandesal hanggang sinigang. Taglish o English, ikaw ang pili.</span></p>
 <div class="chips"><span class="chip">Pandesal</span><span class="chip">Adobo</span><span class="chip">Sinigang</span><span class="chip">Lumpia</span><span class="chip">Pancit</span><span class="chip">Tapsilog</span><span class="chip">Banana cue</span></div></div>
 <img src="img/today.png" alt="CalBo Today screen"></div></section>
 
-<section><div class="wrap"><h2><span data-e>Bo never judges</span><span data-f>Hindi nanghuhusga si Bo</span></h2>
+<section class="alt"><div class="wrap"><h2><span data-e>Bo never judges</span><span data-f>Hindi nanghuhusga si Bo</span></h2>
 <p class="lead"><span data-e>Over your goal? Okay lang. Book it anyway.</span><span data-f>Over na? Okay lang. Book mo pa rin.</span></p>
 <div class="feat">
 <div class="card"><h3><span data-e>Your day at a glance</span><span data-f>Buong araw, isang tingin</span></h3><p><span data-e>Calories left, protein, carbs, fat and a streak flame.</span><span data-f>Calories pa, protein, carbs, fat at streak.</span></p></div>
@@ -78,8 +83,8 @@ footer{padding:28px 0;font-size:15px;color:var(--ksoft)}footer .wrap{display:fle
 
 <div class="cta" id="join"><div class="wrap"><img src="img/bo-happy.svg" width="130" alt="Bo smiling">
 <h2><span data-e>Ready to book your first bite?</span><span data-f>Handa ka na bang mag-book?</span></h2>
-<form class="wl"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn dark" type="submit"><span data-e>Join the weight list</span><span data-f>Sumali na</span></button></form>
-<div class="ok"><span data-e>Almost there! Send the email that just opened to join the weight list.</span><span data-f>Halos tapos na! I-send ang email na nag-open para makasali.</span></div></div></div>
+<form class="wl"><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn dark" type="submit"><span data-e>Join the weight list</span><span data-f>Sumali na</span></button></form>
+<div class="err"><span data-e>Something went wrong. Please try again, or email kalayaanlabs@proton.me.</span><span data-f>May nangyaring mali. Subukan ulit, o mag-email sa kalayaanlabs@proton.me.</span></div><div class="ok"><span data-e>You're on the weight list! Bo says salamat.</span><span data-f>Na-book ka na sa weight list!</span></div></div></div>
 
 <footer><div class="wrap"><b class="d">CalBo</b><a href="privacy.html">Privacy</a><a href="support.html">Support</a><span>#BookEveryBite</span><span>&copy; 2026 Kalayaan Labs</span></div></footer>
 <script>
@@ -87,5 +92,11 @@ const b=document.body,L=()=>{try{return localStorage.getItem('l')}catch(e){}};
 function set(f){b.classList.toggle('fil',f);bFIL.classList.toggle('on',f);bEN.classList.toggle('on',!f);document.documentElement.lang=f?'fil':'en';try{localStorage.setItem('l',f?'fil':'en')}catch(e){}}
 set(L()?L()==='fil':/^fil|^tl|-PH/i.test(navigator.language));
 bFIL.onclick=()=>set(true);bEN.onclick=()=>set(false);
-document.querySelectorAll('form.wl').forEach(f=>f.onsubmit=e=>{e.preventDefault();const m=f.querySelector('input').value;location.href='mailto:kalayaanlabs@proton.me?subject='+encodeURIComponent('CalBo weight list')+'&body='+encodeURIComponent('Please add me to the CalBo weight list: '+m);f.style.display='none';f.parentElement.querySelector('.ok').style.display='block'});
+const API='https://mfjexfkhxovethyctsjz.supabase.co/rest/v1/waitlist',KEY='sb_publishable_t1qs0apV9z6KYTPILKV7fQ_IUjRejMl';
+document.querySelectorAll('form.wl').forEach(f=>f.onsubmit=async e=>{e.preventDefault();
+const btn=f.querySelector('button'),ok=f.parentElement.querySelector('.ok'),err=f.parentElement.querySelector('.err');
+if(f.querySelector('.hp').value)return;err.style.display='none';btn.disabled=true;
+try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},
+body:JSON.stringify({email:f.querySelector('input[type=email]').value.trim(),lang:b.classList.contains('fil')?'fil':'en',source:(location.search.slice(1)||document.referrer||'').slice(0,200)||null})});
+if(r.ok||r.status===409){f.style.display='none';ok.style.display='block'}else throw 0}catch(x){err.style.display='block';btn.disabled=false}});
 </script></body></html>
