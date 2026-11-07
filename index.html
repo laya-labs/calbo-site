@@ -1,7 +1,98 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CalBo, the Calorie Booker</title><style>:root{color-scheme:light dark}body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px 20px 64px;background:#FFF8EC;color:#3b2a1f}h1{font-size:32px;margin:.2em 0}h2{margin-top:1.6em;font-size:21px}a{color:#d9480f}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #e6d8bf;padding:8px;text-align:left;vertical-align:top}.muted{color:#7a6652;font-size:14px}nav a{margin-right:14px}@media(prefers-color-scheme:dark){body{background:#1d1712;color:#f3e8d8}td,th{border-color:#4a3a2a}.muted{color:#b8a58f}a{color:#ffa94d}}</style></head><body>
-<h1>CalBo</h1>
-<p><b>The Calorie Booker.</b> Snap or type what you ate, and Bo books the calories for you. Your log stays on your iPhone.</p>
-<p>Coming soon to the App Store for iPhone.</p>
-<nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
-<p class="muted">&copy; 2026 Kalayaan Labs</p>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CalBo, the Calorie Booker</title>
+<meta name="description" content="Book every bite. The calorie counter that knows your adobo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--mango:#F59E0B;--soft:#FFE4B8;--ember:#C2410C;--pandan:#2F855A;--kape:#2B1D14;--ksoft:#6B5444;--gatas:#FFF6EA;--skin:#F2B98A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--gatas);color:var(--kape);font:17px/1.55 Nunito,ui-rounded,system-ui,sans-serif}
+h1,h2,h3,.d{font-family:'Baloo 2',ui-rounded,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+a{color:var(--ember)}
+.btn{display:inline-block;background:var(--mango);color:var(--kape);font:800 19px 'Baloo 2',system-ui;border:3px solid var(--kape);border-radius:999px;padding:10px 26px;box-shadow:0 5px 0 var(--kape);text-decoration:none;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:none}.btn.dark{background:var(--kape);color:var(--gatas)}
+.card{background:#fff;border:3px solid var(--kape);border-radius:24px;box-shadow:0 4px 0 var(--kape);padding:20px}
+header{position:sticky;top:0;z-index:5;background:var(--gatas);border-bottom:3px solid var(--kape)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{font:800 28px 'Baloo 2';text-decoration:none;color:var(--kape)}.logo b{color:var(--ember)}
+.sp{flex:1}.tog{display:flex;border:2.5px solid var(--kape);border-radius:999px;overflow:hidden}
+.tog button{border:0;background:#fff;font:800 14px 'Baloo 2';padding:4px 12px;cursor:pointer;color:var(--kape)}.tog button.on{background:var(--mango)}
+header .btn{font-size:16px;padding:4px 18px;box-shadow:0 3px 0 var(--kape)}
+.hero{background:var(--mango);border-bottom:3px solid var(--kape);padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.bubble{display:inline-block;background:#fff;border:3px solid var(--kape);border-radius:22px 22px 22px 6px;box-shadow:0 4px 0 var(--kape);padding:6px 16px;font:800 22px 'Baloo 2';margin-bottom:14px}
+.hero h1{font-size:clamp(46px,8vw,84px)}.hero p{font-size:20px;margin:14px 0 22px;max-width:30em}
+form{display:flex;gap:10px;flex-wrap:wrap}input[type=email]{flex:1;min-width:200px;height:52px;border:3px solid var(--kape);border-radius:16px;padding:0 14px;font:700 17px Nunito}
+.ok{display:none;font:800 22px 'Baloo 2'}.fine{font-size:14px;color:var(--kape);margin-top:10px;font-weight:700}
+.bo{width:100%;max-width:340px;margin:auto;display:block}
+section{padding:64px 0}h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}.lead{color:var(--ksoft);font-size:19px;margin:0 0 32px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{text-align:center}.step img{width:100%;max-width:230px;border:3px solid var(--kape);border-radius:28px;box-shadow:0 5px 0 var(--kape);background:#fff}
+.step .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mango);border:3px solid var(--kape);font:800 20px 'Baloo 2';margin:16px 0 6px}
+.step h3{font-size:24px}.step p{margin:4px 0 0;color:var(--ksoft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{background:var(--soft);border:2.5px solid var(--kape);border-radius:999px;padding:4px 18px;font-weight:700}
+.alt{background:#fff;border-block:3px solid var(--kape)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.two img{width:100%;max-width:260px;display:block;margin:auto;border:3px solid var(--kape);border-radius:28px;box-shadow:0 5px 0 var(--kape)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feat h3{font-size:22px;color:var(--ember);margin-bottom:6px}.feat p{margin:0;color:var(--ksoft)}
+.cta{background:var(--mango);border-top:3px solid var(--kape);text-align:center;padding:64px 0}.cta form{justify-content:center;max-width:520px;margin:20px auto 0}
+footer{padding:28px 0;font-size:15px;color:var(--ksoft)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+[data-f]{display:none}body.fil [data-f]{display:revert}body.fil [data-e]{display:none}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}.steps,.feat{grid-template-columns:1fr}.bo{max-width:220px}.step img{max-width:200px}header .btn{display:none}}
+</style><link rel="icon" href="data:,"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="bo" viewBox="0 0 200 220">
+<g stroke="#2B1D14" stroke-width="5" fill="#F2B98A"><ellipse cx="22" cy="110" rx="14" ry="22"/><ellipse cx="178" cy="110" rx="14" ry="22"/><ellipse cx="100" cy="100" rx="72" ry="92"/></g>
+<ellipse cx="62" cy="52" rx="11" ry="24" transform="rotate(28 62 52)" fill="#fff"/><circle cx="92" cy="36" r="6" fill="#fff"/>
+<ellipse cx="52" cy="135" rx="16" ry="9" fill="#EE7F63" opacity=".55"/><ellipse cx="148" cy="135" rx="16" ry="9" fill="#EE7F63" opacity=".55"/>
+<ellipse cx="70" cy="100" rx="9" ry="14" fill="#2B1D14"/><ellipse cx="130" cy="100" rx="9" ry="14" fill="#2B1D14"/><circle cx="73" cy="95" r="3" fill="#fff"/><circle cx="133" cy="95" r="3" fill="#fff"/>
+<path d="M56 78q14-14 28 0M116 78q14-14 28 0" stroke="#2B1D14" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M68 142q32 48 64 0z" fill="#7A2E1F" stroke="#2B1D14" stroke-width="5" stroke-linejoin="round"/><path d="M84 161q16 10 32 0q-16-8-32 0z" fill="#E86A5A"/></symbol></defs></svg>
+
+<header><div class="wrap"><a class="logo" href="#"><span>Cal</span><b>Bo</b></a><span class="sp"></span>
+<div class="tog"><button id="bEN" class="on">EN</button><button id="bFIL">FIL</button></div>
+<a class="btn" href="#join"><span data-e>Join the weight list</span><span data-f>Sumali sa weight list</span></a></div></header>
+
+<div class="hero"><div class="wrap"><div>
+<div class="bubble"><span data-e>Have you eaten?</span><span data-f>Kumain ka na?</span></div>
+<h1>Book every bite.</h1>
+<p><span data-e>The calorie counter that knows your adobo. Snap it, type it or say it, and Bo books the calories for you.</span><span data-f>Ang calorie counter na alam ang adobo mo. I-snap, i-type o sabihin, at si Bo na ang mag-bo-book ng calories.</span></p>
+<form class="wl"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn dark" type="submit"><span data-e>Join the weight list</span><span data-f>Sumali na</span></button></form>
+<div class="ok"><span data-e>Almost there! Send the email that just opened to join the weight list.</span><span data-f>Halos tapos na! I-send ang email na nag-open para makasali.</span></div>
+<div class="fine"><span data-e>Free for your first 30 days. Coming soon to iPhone.</span><span data-f>Libre ang unang 30 araw. Malapit na sa iPhone.</span></div>
+</div><svg class="bo" viewBox="0 0 200 220"><use href="#bo"/></svg></div></div>
+
+<section><div class="wrap"><h2><span data-e>Three taps. Booked.</span><span data-f>Tatlong hakbang. Na-book na!</span></h2>
+<p class="lead"><span data-e>No food database digging. Just say what you ate.</span><span data-f>Walang hanap nang hanap. Sabihin mo lang kung ano'ng kinain mo.</span></p>
+<div class="steps">
+<div class="step"><img src="img/estimate.png" alt="Typing Chicken Joy with Rice"><div class="n">1</div><h3><span data-e>Say it</span><span data-f>Sabihin</span></h3><p><span data-e>Type, speak or snap a photo.</span><span data-f>I-type, i-voice o i-snap.</span></p></div>
+<div class="step"><img src="img/review.png" alt="Estimated foods and macros"><div class="n">2</div><h3><span data-e>Check it</span><span data-f>I-check</span></h3><p><span data-e>AI gives kcal and macros. Fix anything.</span><span data-f>AI ang bahala sa kcal at macros. Pwede mong baguhin.</span></p></div>
+<div class="step"><img src="img/booked.png" alt="Booked celebration"><div class="n">3</div><h3><span data-e>Book it!</span><span data-f>I-book!</span></h3><p><span data-e>Bo celebrates every bite.</span><span data-f>Nagse-celebrate si Bo sa bawat kain.</span></p></div>
+</div></div></section>
+
+<section class="alt"><div class="wrap two"><div>
+<h2><span data-e>Made for Filipino food</span><span data-f>Para sa pagkaing Pinoy</span></h2>
+<p class="lead"><span data-e>Pandesal to sinigang. Taglish or English, your choice.</span><span data-f>Mula pandesal hanggang sinigang. Taglish o English, ikaw ang pili.</span></p>
+<div class="chips"><span class="chip">Pandesal</span><span class="chip">Adobo</span><span class="chip">Sinigang</span><span class="chip">Lumpia</span><span class="chip">Pancit</span><span class="chip">Tapsilog</span><span class="chip">Banana cue</span></div></div>
+<img src="img/today.png" alt="CalBo Today screen"></div></section>
+
+<section><div class="wrap"><h2><span data-e>Bo never judges</span><span data-f>Hindi nanghuhusga si Bo</span></h2>
+<p class="lead"><span data-e>Over your goal? Okay lang. Book it anyway.</span><span data-f>Over na? Okay lang. Book mo pa rin.</span></p>
+<div class="feat">
+<div class="card"><h3><span data-e>Your day at a glance</span><span data-f>Buong araw, isang tingin</span></h3><p><span data-e>Calories left, protein, carbs, fat and a streak flame.</span><span data-f>Calories pa, protein, carbs, fat at streak.</span></p></div>
+<div class="card"><h3><span data-e>Bo's weekly review</span><span data-f>Weekly review ni Bo</span></h3><p><span data-e>Every Sunday: wins, tips and one goal, like a Wrapped for your week.</span><span data-f>Tuwing Linggo: wins, tips at isang goal.</span></p></div>
+<div class="card"><h3><span data-e>Private by design</span><span data-f>Pribado talaga</span></h3><p><span data-e>Photos are never saved. Your log stays on your iPhone.</span><span data-f>Hindi sine-save ang photos. Nasa iPhone mo ang log mo.</span></p></div>
+</div></div></section>
+
+<div class="cta" id="join"><div class="wrap"><svg width="120" viewBox="0 0 200 220"><use href="#bo"/></svg>
+<h2><span data-e>Ready to book your first bite?</span><span data-f>Handa ka na bang mag-book?</span></h2>
+<form class="wl"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn dark" type="submit"><span data-e>Join the weight list</span><span data-f>Sumali na</span></button></form>
+<div class="ok"><span data-e>Almost there! Send the email that just opened to join the weight list.</span><span data-f>Halos tapos na! I-send ang email na nag-open para makasali.</span></div></div></div>
+
+<footer><div class="wrap"><b class="d">CalBo</b><a href="privacy.html">Privacy</a><a href="support.html">Support</a><span>#BookEveryBite</span><span>&copy; 2026 Kalayaan Labs</span></div></footer>
+<script>
+const b=document.body,L=()=>{try{return localStorage.getItem('l')}catch(e){}};
+function set(f){b.classList.toggle('fil',f);bFIL.classList.toggle('on',f);bEN.classList.toggle('on',!f);document.documentElement.lang=f?'fil':'en';try{localStorage.setItem('l',f?'fil':'en')}catch(e){}}
+set(L()?L()==='fil':/^fil|^tl|-PH/i.test(navigator.language));
+bFIL.onclick=()=>set(true);bEN.onclick=()=>set(false);
+document.querySelectorAll('form.wl').forEach(f=>f.onsubmit=e=>{e.preventDefault();const m=f.querySelector('input').value;location.href='mailto:kalayaanlabs@proton.me?subject='+encodeURIComponent('CalBo weight list')+'&body='+encodeURIComponent('Please add me to the CalBo weight list: '+m);f.style.display='none';f.parentElement.querySelector('.ok').style.display='block'});
+</script></body></html>
